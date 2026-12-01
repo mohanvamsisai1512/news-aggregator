@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A clean, personalized news reading experience." />
+  <title>Briefly — Your News, Clearly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">B</span> briefly<span class="brand-dot">.</span></a>
+    <div class="header-actions">
+      <label class="search-box">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Search stories..." />
+        <kbd>Enter</kbd>
+      </label>
+      <button class="icon-button" id="bookmarksNav" aria-label="Show bookmarks" title="Bookmarks">♡</button>
+      <button class="avatar" aria-label="Demo profile">V</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow" id="todayLabel">YOUR DAILY BRIEFING</p>
+        <h1>Stay curious.<br><em>Stay informed.</em></h1>
+        <p class="welcome-copy">The stories that matter, gathered in one quiet place.</p>
+      </div>
+      <div class="welcome-note"><span class="live-dot"></span> A clearer view of the world</div>
+    </section>
+
+    <nav class="category-bar" id="categoryBar" aria-label="News categories">
+      <button class="category active" data-category="general">For you</button>
+      <button class="category" data-category="technology">Technology</button>
+      <button class="category" data-category="business">Finance</button>
+      <button class="category" data-category="science">Science</button>
+      <button class="category" data-category="sports">Sports</button>
+      <button class="category" data-category="health">Health</button>
+      <button class="category" data-category="entertainment">Culture</button>
+    </nav>
+
+    <section class="feed-heading">
+      <div>
+        <p class="eyebrow" id="feedEyebrow">THE LATEST</p>
+        <h2 id="feedTitle">Today's stories</h2>
+      </div>
+      <span class="feed-count" id="feedCount">Loading stories…</span>
+    </section>
+
+    <div id="statusMessage" class="status-message" role="status"></div>
+    <section id="newsGrid" class="news-grid" aria-live="polite"></section>
+    <div id="loading" class="loading hidden"><span class="spinner"></span> Finding more stories…</div>
+    <div id="sentinel" class="sentinel"></div>
+    <button id="loadMore" class="load-more hidden">Load more stories</button>
+  </main>
+
+  <footer class="footer"><span class="brand-small">briefly.</span><span>Read widely. Think deeply.</span></footer>
+
+  <div id="readerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="modal-backdrop" data-close="true"></div>
+    <article class="reader-panel">
+      <button class="modal-close" id="closeModal" aria-label="Close article">×</button>
+      <div id="readerContent"></div>
+    </article>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
